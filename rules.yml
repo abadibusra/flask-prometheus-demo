@@ -1,0 +1,22 @@
+groups:
+  - name: flask_app_rules
+    interval: 15s
+    rules:
+      - alert: HighRequestRate
+        expr: rate(http_requests_total[1m]) > 5
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High request rate detected"
+          description: "The Flask app is receiving more than 5 requests per second."
+
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, sum(rate(http_request_latency_seconds_bucket[1m])) by (le)) > 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High request latency"
+          description: "95% of requests are taking longer than 1 second."
+
