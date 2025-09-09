@@ -19,11 +19,7 @@ Example alerts:
 
 🔔 High request latency (95% of requests > 1s).
 
-flask-prometheus-demo/
-├── app.py             # Flask app with Prometheus instrumentation
-├── prometheus.yml     # Prometheus configuration
-├── rules.yml          # Prometheus alerting rules
-├── requirements.txt   # Python dependencies
+
 
 
 Setup Instructions
