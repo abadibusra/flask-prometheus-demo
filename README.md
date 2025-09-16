@@ -24,49 +24,51 @@ Example alerts:
 
 Setup Instructions
 1. Clone the Repository
-
+```
 git clone https://github.com/abadibusra/flask-prometheus-demo.git
 cd flask-prometheus-demo
-
+```
 2. Create Virtual Environment
-
+```
 python3 -m venv venv
 source venv/bin/activate
-
+```
 3. Install Dependencies
+```
 pip install -r requirements.txt
+```
 
-
-4. Run Flask App
-
+5. Run Flask App
+```
 python app.py
-
+```
 App available at: http://localhost:5000
 Metrics available at: http://localhost:5000/metrics
 
 5. Run Prometheus (via Docker)
-
+```
 docker run -d \
   --name prometheus \
   -p 9090:9090 \
   -v $(pwd)/prometheus.yml:/etc/prometheus/prometheus.yml \
   -v $(pwd)/rules.yml:/etc/prometheus/rules.yml \
   prom/prometheus
-
+```
 6. Run Grafana (via Docker)
+```
 docker run -d \
   -p 3000:3000 \
   --name=grafana \
   grafana/grafana
-
+```
 Grafana UI → http://localhost:3000
 (default login: admin / admin)
 
 Testing Alerts
 To generate load against the app:
-
+```
 while true; do curl -s http://localhost:5000/ > /dev/null; done
-
+```
 Then check Prometheus Alerts: http://localhost:9090/alerts
 
 Example Dashboard
